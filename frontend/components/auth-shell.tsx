@@ -29,7 +29,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
         <p className="auth-disclaimer">
-          Independent educational portfolio project. Not affiliated with PwC.
+          Independent educational portfolio project. Not affiliated with PwC or Apple.
         </p>
       </section>
       <section className="auth-form-side">
