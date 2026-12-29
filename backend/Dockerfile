@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build from the repository root: docker build -f backend/Dockerfile .
 ARG PYTHON_VERSION=3.11-slim-bookworm
-FROM ghcr.io/astral-sh/uv:0.13.1 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 FROM python:${PYTHON_VERSION} AS dependencies
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app/backend
