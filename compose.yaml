@@ -1,0 +1,57 @@
+name: risklens
+services:
+  backend:
+    image: risklens-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: .env.backend
+        required: false
+    environment:
+      PORT: "8000"
+      ENVIRONMENT: production
+      CORS_ORIGINS: '[]'
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/backend/data/risklens.db}
+      WORKSPACE_DATA_DIR: /app/backend/data/workspaces
+    volumes:
+      - backend-data:/app/backend/data
+    expose:
+      - "8000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+
+  frontend:
+    image: risklens-frontend:local
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: .env.frontend
+        required: false
+    environment:
+      PORT: "3000"
+      API_BASE_URL: http://backend:8000
+      SITE_URL: ${SITE_URL:-https://localhost:3000}
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    ports:
+      - "${FRONTEND_BIND_ADDRESS:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+
+volumes:
+  backend-data:

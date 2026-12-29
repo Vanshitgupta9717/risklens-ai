@@ -1,0 +1,13 @@
+# Standalone backend contexts are not used; use the root context for policies.
+.venv
+.env*
+data
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.coverage*
+tests
+*.pem
+*.key

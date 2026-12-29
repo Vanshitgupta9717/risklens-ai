@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "total_transactions": 250,
+    "total_value": {
+      "INR": "35737186.00"
+    },
+    "flagged_value": {
+      "INR": "14341992.00"
+    },
+    "flagged_transactions": 82,
+    "high_risk_transactions": 4,
+    "duplicate_exposure": {
+      "INR": "498000.00"
+    },
+    "control_pass_rate": 93.9,
+    "control_tests": 1468,
+    "not_evaluated": 32,
+    "active_findings": 90,
+    "review_status_counts": {
+      "Open": 90,
+      "Under Review": 0,
+      "Confirmed Exception": 0,
+      "False Positive": 0,
+      "Resolved": 0
+    },
+    "unresolved_findings": 90
+  },
+  "transactions": [
+    {
+      "id": "TXN-001",
+      "vendor": "Aster Office Systems",
+      "amount": "85000",
+      "currency": "INR",
+      "severity": "Critical"
+    },
+    {
+      "id": "TXN-002",
+      "vendor": "Aster Office Systems",
+      "amount": "85000",
+      "currency": "INR",
+      "severity": "Critical"
+    },
+    {
+      "id": "TXN-003",
+      "vendor": "Aster Office Systems",
+      "amount": "85000",
+      "currency": "INR",
+      "severity": "High"
+    },
+    {
+      "id": "TXN-004",
+      "vendor": "Aster Office Systems",
+      "amount": "85000",
+      "currency": "INR",
+      "severity": "High"
+    },
+    {
+      "id": "TXN-033",
+      "vendor": "Brookstone Equipment",
+      "amount": "195070",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-034",
+      "vendor": "Cedar Cloud Services",
+      "amount": "103788",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-035",
+      "vendor": "Aster Office Systems",
+      "amount": "47614",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-036",
+      "vendor": "Meadow Industrial Supply",
+      "amount": "79029",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-037",
+      "vendor": "Orbit Advisory",
+      "amount": "107541",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-038",
+      "vendor": "Harbor Printworks",
+      "amount": "44042",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-039",
+      "vendor": "Aster Office Systems",
+      "amount": "65425",
+      "currency": "INR",
+      "severity": "Medium"
+    },
+    {
+      "id": "TXN-040",
+      "vendor": "Brookstone Equipment",
+      "amount": "156978",
+      "currency": "INR",
+      "severity": "Medium"
+    }
+  ],
+  "findings": [
+    {
+      "category": "Duplicate invoice",
+      "description": "Exact normalized vendor and invoice match",
+      "action": "Compare invoice originals and payment records before releasing further payments."
+    },
+    {
+      "category": "Missing approval",
+      "description": "Management approval required above threshold",
+      "action": "Obtain documented management approval and verify the approver's authority."
+    },
+    {
+      "category": "Unauthorized supplier",
+      "description": "Supplier status is inactive",
+      "action": "Verify supplier eligibility with procurement before further processing."
+    },
+    {
+      "category": "Missing documentation",
+      "description": "Supporting document reference missing",
+      "action": "Obtain and verify the invoice and supporting evidence."
+    },
+    {
+      "category": "Duplicate invoice",
+      "description": "Exact normalized vendor and invoice match",
+      "action": "Compare invoice originals and payment records before releasing further payments."
+    },
+    {
+      "category": "Missing approval",
+      "description": "Management approval required above threshold",
+      "action": "Obtain documented management approval and verify the approver's authority."
+    }
+  ],
+  "policies": [
+    {
+      "name": "Financial Controls Policy",
+      "content": "# Financial Controls Policy\n\n## 1. Scope\nFictional RiskLens Demo Company policy. Educational use only.\n\n## 2. Duplicate invoice detection\nCompare vendor identifiers and invoice numbers before payment. Matching pairs after case and whitespace normalization require review. Preserve meaningful punctuation to avoid merging distinct identifiers. Compare originals, credit notes and the payment ledger before concluding that an overpayment occurred. Potential excess exposure is an estimate: sum each matching same-currency group and subtract its largest invoice. Cross-currency records must not be summed.\n\n## 3. Enhanced review\nTransactions strictly above INR 500,000 require enhanced review of the purchase rationale, contract and approval trail. Exactly INR 500,000 does not exceed the threshold. High value alone is not misconduct. Foreign-currency thresholds are not configured.\n\n## 4. Human oversight\nDocument the reviewer, assessment and resolution. Scores are prioritization aids, not calibrated fraud probabilities or confirmed financial losses.\n"
+    },
+    {
+      "name": "Invoice Approval Policy",
+      "content": "# Invoice Approval Policy\n\n## 1. Scope\nFictional RiskLens Demo Company policy. Educational use only.\n\n## 2. Approval threshold\nPurchases strictly above INR 50,000 require management approval and an identified approver. Exactly INR 50,000 is not above this threshold. Pending, missing or rejected approvals do not satisfy the requirement. An approved status with no approver name also requires review.\n\n## 3. Evidence and exceptions\nKeep dated approval evidence and confirm the approver's delegated authority. Obtain missing approval and investigate the reason before further processing. The application does not independently verify approval evidence and cannot authorize purchases. No thresholds for foreign currencies are established by this fictional policy.\n"
+    },
+    {
+      "name": "Procurement Policy",
+      "content": "# Procurement Policy\n\n## 1. Scope\nFictional policy for the RiskLens Demo Company, an invented organization. Educational use only; not a legal or regulatory requirement. Applies to synthetic procure-to-pay transactions.\n\n## 2. Supporting documentation\nEvery purchase must retain an invoice and supporting business-purpose evidence. A missing document reference requires review and remediation. A reference alone does not prove that a document exists or is authentic; the reviewer must verify it.\n\n## 3. Purchase authorization\nPurchases above INR 50,000 require documented management approval under the Invoice Approval Policy. Procurement must verify supplier eligibility before processing. Thresholds in the demo can be configured for experiments; a changed threshold is a configuration deviation from this default policy.\n"
+    },
+    {
+      "name": "Segregation of Duties Policy",
+      "content": "# Segregation of Duties Policy\n\n## 1. Scope\nFictional RiskLens Demo Company policy. Educational use only.\n\n## 2. Independent approval\nThe purchase initiator and approver must be different people. If the same normalized identity appears in both fields, obtain independent approval and review the workflow. Case and whitespace are ignored; the application does not resolve aliases or validate real identities.\n\n## 3. Missing evidence\nIf either initiator or approver identity is unavailable, mark the test Not evaluated. Do not count missing evidence as a passing control test. A missing approval may separately trigger the approval rule.\n"
+    },
+    {
+      "name": "Vendor Management Policy",
+      "content": "# Vendor Management Policy\n\n## 1. Scope\nFictional RiskLens Demo Company policy. Educational use only.\n\n## 2. Supplier authorization\nUse only suppliers with an active vendor-master status. Inactive, blocked and unapproved suppliers require procurement review before further processing. Verify identity, onboarding evidence and approval to reactivate a supplier. A status exception is not proof of misconduct.\n\n## 3. Monitoring\nPeriodically reconcile the vendor master and retain evidence of eligibility. RiskLens accepts supplier status from the supplied dataset; it does not independently validate a vendor master.\n"
+    }
+  ]
+}
