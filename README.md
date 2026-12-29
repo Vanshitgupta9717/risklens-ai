@@ -15,7 +15,7 @@ An independent portfolio project for transaction screening, internal control rev
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**Live demo:** Not deployed yet. Run the public demo locally with Docker or the development setup below.
+**Live demo:** Not deployed yet. The no-login local demo is available at `/demo`; see [zero-cost deployment](docs/DEPLOYMENT.md) for the Vercel Hobby and Render Free configuration. The repository must be connected to authenticated provider accounts before public URLs can be verified.
 
 ## Why this project
 
@@ -287,7 +287,7 @@ The tests include deterministic rule boundaries, CSV validation, review persiste
 
 ## Known limitations
 
-- No public hosted demo is currently configured.
+- No public hosted demo is currently configured. See [deployment details and free-tier limits](docs/DEPLOYMENT.md).
 - The offline local embedding baseline is lexical and may miss paraphrases; it is not a neural semantic model.
 - Rule thresholds are illustrative and require domain validation, calibration, and client-specific policy mapping before operational use.
 - Duplicate detection uses normalized exact keys, not fuzzy matching. Supporting-document checks validate a reference, not the referenced file.

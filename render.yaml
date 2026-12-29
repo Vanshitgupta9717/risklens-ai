@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: risklens-ai-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: '[]'
+      - key: DATABASE_URL
+        value: sqlite:////app/backend/data/risklens.db
+      - key: WORKSPACE_DATA_DIR
+        value: /app/backend/data/workspaces
+      - key: SEED_DEMO
+        value: "false"
+      - key: LLM_PROVIDER
+        value: none
+      - key: EMBEDDING_PROVIDER
+        value: local_hash
+      - key: API_REQUESTS_PER_MINUTE
+        value: "120"
+      - key: AI_REQUESTS_PER_MINUTE
+        value: "10"
+      - key: AI_GLOBAL_REQUESTS_PER_MINUTE
+        value: "30"
+      - key: MAX_UPLOAD_BYTES
+        value: "5242880"
+      - key: MAX_REQUEST_BYTES
+        value: "6291456"
+      - key: MAX_JSON_BYTES
+        value: "65536"
